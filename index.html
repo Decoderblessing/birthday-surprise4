@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Emmanuel 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: #00ff99;
+      font-family: "Courier New", monospace;
+      font-size: 1.1em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .terminal {
+      width: 90%;
+      max-width: 900px;
+      height: 90vh;
+      background: #0d0d0d;
+      border: 2px solid #00ff99;
+      border-radius: 10px;
+      padding: 20px;
+      overflow-y: auto;
+      box-shadow: 0px 0px 20px #00ff99;
+    }
+
+    .line {
+      margin: 5px 0;
+      white-space: pre-wrap;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background: #00ff99;
+      margin-left: 2px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      50% { background: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal" id="terminal"></div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+
+    const script = [
+      "Initializing system... ✅",
+      "Loading Emmanuel's Life Journey... 🚀",
+      "",
+      "Stage 1: Beginner 👶",
+      "print('Hello World!')",
+      ">>> Hello World!",
+      "Emmanuel started as a beginner, learning the basics with curiosity 👨‍💻",
+      "",
+      "Stage 2: Intermediate ⚡",
+      "<div class='design'>Great Graphics + Code</div>",
+      "Emmanuel leveled up 🎨 blending creativity with coding skills 💡",
+      "",
+      "Stage 3: Advanced 🚀",
+      "function EmmanuelFuture() {",
+      "   return 'A legend in both design and development! 🌟';",
+      "}",
+      ">>> 'A legend in both design and development! 🌟'",
+      "",
+      "💻 SYSTEM MESSAGE:",
+      "Emmanuel is not just learning — he is *becoming unstoppable*!",
+      "His design skills shine ✨ and his coding journey has only begun 🔥",
+      "",
+      "🎂 HAPPY BIRTHDAY EMMANUEL 🎉",
+      "Remember: Every expert started where you are now.",
+      "Never stop dreaming, never stop coding. The world is waiting for your greatness! 🌍",
+      "",
+      "-- From Blessing 💖 (Your biggest supporter ✨)"
+    ];
+
+    let lineIndex = 0;
+    let charIndex = 0;
+    let currentLine = "";
+    let isTyping = false;
+
+    function typeLine() {
+      if (lineIndex < script.length) {
+        if (!isTyping) {
+          currentLine = script[lineIndex];
+          const newLine = document.createElement("div");
+          newLine.className = "line";
+          newLine.id = "line-" + lineIndex;
+          terminal.appendChild(newLine);
+          isTyping = true;
+          charIndex = 0;
+        }
+
+        const lineElement = document.getElementById("line-" + lineIndex);
+        if (charIndex < currentLine.length) {
+          lineElement.textContent += currentLine.charAt(charIndex);
+          charIndex++;
+          setTimeout(typeLine, 40); // typing speed
+        } else {
+          isTyping = false;
+          lineIndex++;
+          setTimeout(typeLine, 600); // delay between lines
+          terminal.scrollTop = terminal.scrollHeight;
+        }
+      } else {
+        // add blinking cursor at the end
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+        terminal.appendChild(cursor);
+      }
+    }
+
+    typeLine();
+  </script>
+</body>
+</html>
